@@ -1,0 +1,184 @@
+To demonstrate different types of exception handling techniques in Scala
+
+object ExceptionHandlingDemo {
+
+  def main(args: Array[String]): Unit = {
+
+    
+    try {
+      val a = 10
+      val b = 0
+      println(a / b) 
+    } catch {
+      case e: ArithmeticException =>
+        println("Arithmetic Exception occurred: " + e.getMessage)
+    } finally {
+      println("Finally block executed")
+    }
+
+    println("--------------------------------")
+
+    
+    try {
+      val arr = Array(1, 2, 3)
+      println(arr(5)) 
+    } catch {
+      case e: ArrayIndexOutOfBoundsException =>
+        println("Array index out of range")
+      case e: Exception =>
+        println("General exception occurred")
+    }
+
+    println("--------------------------------")
+
+
+    try {
+      checkAge(15)
+    } catch {
+      case e: Exception =>
+        println("Exception caught: " + e.getMessage)
+    }
+
+    println("--------------------------------")
+
+
+    val result = try {
+      100 / 0
+    } catch {
+      case _: ArithmeticException => "Division by zero"
+    }
+
+    println("Result: " + result)
+
+    println("--------------------------------")
+
+ 
+    try {
+      validateMarks(-10)
+    } catch {
+      case e: InvalidMarksException =>
+        println("Custom Exception: " + e.getMessage)
+    }
+  }
+
+
+  def checkAge(age: Int): Unit = {
+    if (age < 18)
+      throw new Exception("Not eligible to vote")
+    else
+      println("Eligible to vote")
+  }
+
+  
+  class InvalidMarksException(msg: String) extends Exception(msg)
+
+  def validateMarks(marks: Int): Unit = {
+    if (marks < 0 || marks > 100)
+      throw new InvalidMarksException("Marks must be between 0 and 100")
+    else
+      println("Valid marks")
+  }
+}
+
+
+
+
+
+
+
+Aim:Calculator in scala
+
+object Sample {
+
+  def main(args: Array[String]): Unit = {
+
+    var ch: Char = ' '
+    var num1: Int = 0
+    var num2: Int = 0
+    var result: Int = 0
+
+    // Take operation input
+    print("Choose operation to perform (+, -, *, /): ")
+    ch = scala.io.StdIn.readChar()
+
+    // Take numbers input
+    print("Enter first number: ")
+    num1 = scala.io.StdIn.readInt()
+
+    print("Enter second number: ")
+    num2 = scala.io.StdIn.readInt()
+
+    // Perform calculation using match
+    ch match {
+      case '+' =>
+        result = num1 + num2
+
+      case '-' =>
+        result = num1 - num2
+
+      case '*' =>
+        result = num1 * num2
+
+      case '/' =>
+        if (num2 != 0)
+          result = num1 / num2
+        else {
+          println("Cannot divide by zero")
+          return
+        }
+
+      case _ =>
+        println("Invalid operation")
+        return
+    }
+
+    // Print result
+    println("Result: " + result)
+  }
+}
+
+
+
+
+AIM: Write a program for the factorial in scala
+
+
+object Fact {
+
+  def main(args: Array[String]): Unit = {
+
+    var f: Int = 1
+
+    println("Enter the number to print factorial:")
+    val n: Int = scala.io.StdIn.readInt()
+
+    for (i <- 1 to n) {
+      f = f * i
+    }
+
+    println("Factorial of " + n + " is: " + f)
+  }
+}
+
+
+
+
+
+Aim:Exception handling in scala
+
+
+object GFG {
+
+  def main(args: Array[String]): Unit = {
+
+    try {
+      val N = 5 / 0   // This will cause ArithmeticException
+    } catch {
+      case ex: ArithmeticException =>
+        println("Arithmetic Exception occurred")
+    } finally {
+      println("This is final block")
+    }
+
+  }
+}

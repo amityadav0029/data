@@ -1,0 +1,140 @@
+Demonstrate RDD Transformation Steps:
+
+Step 1 : spark-shell
+
+Step 2: Create Input File
+Home directory me jao
+Right click → Create Document → Empty File
+File name rakho:
+
+Data_WordCount
+
+File ke andar kuch text likho (space separated):
+hello spark
+hello world
+spark scala
+big data spark
+
+
+Step 3: Read File into RDD
+
+Spark shell me ye command likho:
+
+val rdd1 = sc.textFile("file:///home/cloudera/Data_WordCount")
+
+
+Step 4: Verify Data Loaded
+rdd1.count()
+
+
+Step 5: Apply Transformation (flatMap)
+val rdd2 = rdd1.flatMap(line => line.split(" "))
+
+🔹 Step 6: Display Result
+rdd2.foreach(println)
+
+
+
+
+
+
+
+
+
+
+Demonstrate Actions Method
+
+Step 1: Start Spark Shell
+spark-shell
+
+
+Step 2: Create Input File
+
+File name: Data_WordCount
+
+Step 3: Load File into RDD
+val rdd1 = sc.textFile("file:///home/cloudera/Data_WordCount")
+
+
+
+Step 4: Check Data Count
+rdd1.count()
+
+Step 5: flatMap()
+val rdd2 = rdd1.flatMap(line => line.split(" "))
+
+
+Step 6: map()
+val rdd3 = rdd2.map(word => (word, 1))
+
+
+
+Step 7: filter()
+val rdd4 = rdd3.filter(a => a._1.startsWith("h"))
+
+
+Step 8: reduceByKey()
+val rdd5 = rdd4.reduceByKey(_ + _)
+
+
+Step 9: sortByKey()
+val rdd6 = rdd5.map(a => (a._2, a._1)).sortByKey()
+
+
+Step 10: Display Sorted RDD
+rdd6.foreach(println)
+
+
+
+a. count()
+println("Count: " + rdd6.count())
+
+👉 Output:
+
+Count: 4
+🔹 b. first()
+val firstRecord = rdd6.first()
+println("First Record of RDD: " + firstRecord)
+
+👉 Output:
+
+(2,hadoop)
+🔹 c. max()
+val lastRecord = rdd6.max()
+println("Last Record of RDD: " + lastRecord)
+
+👉 Output:
+
+(4,help)
+🔹 d. reduce()
+val totalWordCount = rdd6.reduce((a,b) => (a._1 + b._1, a._2))
+println("DataReduce Record: " + totalWordCount._1)
+
+👉 Output:
+
+13
+🔹 e. take()
+val data3 = rdd6.take(3)
+data3.foreach(println)
+
+👉 Output:
+
+(2,hadoop)
+(3,hii)
+(4,help)
+🔹 f. collect()
+val datacollect = rdd6.collect()
+datacollect.foreach(println)
+
+👉 Output:
+
+(2,hadoop)
+(3,hii)
+(4,help)
+(4,hello)
+🔹 g. saveAsTextFile()
+rdd6.saveAsTextFile("file:///home/cloudera/Data_WordCountOutput")
+
+
+
+
